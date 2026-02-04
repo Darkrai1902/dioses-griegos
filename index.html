@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>Los Dioses Griegos</title>
+    <style>
+                body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            padding-top: 70px;
+        }
+
+        .initial-bar {
+            background-color: rgb(23, 54, 139);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            min-height: 60px;
+        }
+
+        .title {
+            margin: 0;
+        }
+
+        .buttons a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            white-space: nowrap;
+            
+        }
+
+        .buttons a:hover {
+            text-decoration: underline;
+        }
+
+        section:not(.portada-container):not(.olimpo-hero) {
+            padding: 80px 30px;
+        }
+
+        
+
+        .portada{
+            width: 100%;
+            display: block;
+        }
+        .title-two {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            color: white;
+            font-size: 48px;
+            text-align: center;
+
+            background-color: rgba(23, 54, 139, 0.799);
+            border-radius: 10px;
+
+            padding: 15px 30px;
+        }
+
+        .portada-container {
+            position: relative;
+            padding: 0;
+            
+        }
+        html{
+            scroll-behavior: smooth;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+        .olimpo-hero {
+            padding: 0;
+        }
+
+        .olimpo-text {
+            background-color: rgb(23, 54, 139);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 15px 0;
+            font-size: 30px;
+        }
+
+        .olimpo-mont {
+            width: 20%;       
+            float: left;
+            margin-right: 20px;
+            margin-bottom: 10px;
+        }
+
+        #olimpo{
+            font-size: 22px;
+            background-color: rgba(245, 223, 24, 0.858);
+        }
+
+        #olimpo::after{
+            content: "";
+            display: block;
+            clear: both;
+        }
+        #dioses {
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 30px; 
+            background-color: rgb(245, 245, 245);
+        }
+        .dios-img{
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        .zeus{
+            border: solid 5px rgb(241, 196, 15);
+        }
+        .poseidon{
+            border: solid 5px rgb(41, 128, 185);
+        }
+        .artemisa{
+            border: solid 5px rgb(39, 174, 96);
+        }
+        .atenea{
+            border: solid 5px rgb(127, 140, 141);
+        }
+        .demeter{
+            border: solid 5px rgb(211, 84, 0);
+        }
+        .efesto{
+            border: solid 5px rgb(192, 57, 43);
+        }
+        .hera{
+            border: solid 5px rgb(142, 68, 173);
+        }
+        .hermes{
+            border: solid 5px rgb(149, 165, 166);
+        }
+        .ares{
+            border: solid 5px rgb(123, 36, 28);
+        }
+        .apolo{
+            border: solid 5px rgb(243, 156, 18);
+        }   
+        .afrodita{
+            border: solid 5px rgb(231, 76, 60);
+        }
+        .two{
+            border: solid 5px rgb(136, 78, 160);
+        }
+        .title-tree{
+            background-color: rgb(245, 245, 245);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            font-size: 50px;
+        }
+        .dios p {
+            font-family:"Playfair Display", serif;
+            font-size: 30px;
+            line-height: 1.5;
+        }
+        h2,h3{
+            font-family:"Cinzel", serif;
+            font-weight: 500;
+        }
+        #olimpo p{
+            font-family: "Playfair Display", serif;
+            
+        }
+        .dios {
+            background-color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .dios h3 {
+            text-align: center;
+            margin-top: 0;
+        }
+        .dios-content {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        h3{
+            font-size: 35px;
+        }
+        .dios-images {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+        
+
+
+
+    </style>
+</head>
+<body>
+
+<header class="initial-bar">
+    <h3 class="title">Mitología griega</h3>
+
+    <nav class="buttons">
+        <a href="#dioses">Dioses</a>
+        <a href="#olimpo">Sobre el Olimpo</a>
+    </nav>
+</header>
+<section class="portada-container">
+    <img class="portada" src="img/grecia.jpg" alt="Antigua Grecia">
+    <h2 class="title-two">El Olimpo</h2>
+</section>
+
+<section class="olimpo-hero">
+    <h2 class="olimpo-text">¿Qué es el Olimpo?</h2>
+</section>
+
+<section id="olimpo">
+    <img class="olimpo-mont" src="img/portada.jpg" alt="Monte Olimpo">
+
+    <p>
+        En la mitología griega, <strong>el Olimpo</strong> es el hogar de los dioses más importantes.
+        <br>
+        No es solo una montaña, sino un <strong>lugar sagrado y divino</strong>, donde los dioses vivían lejos del mundo de los mortales.
+        <br>
+        El Olimpo se asocia con el <strong>Monte Olimpo</strong>, la montaña más alta de Grecia, pero en los mitos se describe como un reino celestial,
+        lleno de palacios, luz y poder, inaccesible para los humanos comunes.
+    </p>
+</section>
+
+
+
+<h2 class="title-tree">Dioses</h2>
+<section id="dioses">
+    <div class="dios zeus">
+        <h3>Zeus</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/zeus.jpg" alt="Zeus">
+        <p class="dios-description">Rey de los dioses del Olimpo.<br>
+        Dios del cielo, el trueno y la justicia. Gobernaba tanto a dioses como a mortales.</p>
+        </div>
+    </div>
+    <div class="dios poseidon">
+        <h3>Poseidon</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/poseidon.jpg" alt="Poseidon">
+            <p class="dios-description">Dios del mar, los océanos y los terremotos.<br>
+            Hermano de Zeus, era temido por su temperamento y su tridente.</p>
+        </div>
+    </div>
+    <div class="dios artemisa">
+        <h3>Artemisa</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/artemisa.jpg" alt="Artemisa">
+            <p class="dios-description">Diosa de la caza, la naturaleza y la luna.<br>
+            Protectora de los animales y símbolo de independencia.</p>
+        </div>
+    </div>
+    <div class="dios atenea">
+        <h3>Atenea</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/atenea.jpg" alt="Atenea">
+            <p class="dios-description">Diosa de la sabiduría, la estrategia y la guerra justa.<br>
+            Nacida de la cabeza de Zeus, representaba la inteligencia y la razón.</p>
+        </div>
+    </div>
+    <div class="dios demeter">
+        <h3>Demeter</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/demeter.jpg" alt="Demeter">
+            <p class="dios-description">Diosa de la agricultura y las cosechas.<br>
+            Protegía la fertilidad de la tierra y el crecimiento de los cultivos.</p>
+        </div>
+    </div>
+    <div class="dios efesto">
+        <h3>Efesto</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/efesto.jpg" alt="Efesto">
+            <p class="dios-description">Dios del fuego y la forja.<br>
+            Herrero de los dioses, creador de armas y objetos mágicos.</p>
+        </div>
+    </div>
+    <div class="dios hera">
+        <h3>Hera</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/hera.jpg" alt="Hera">
+            <p class="dios-description">Reina de los dioses y esposa de Zeus.<br>
+            Diosa del matrimonio, la familia y la fidelidad.</p>
+        </div>
+    </div>
+    <div class="dios hermes">
+        <h3>Hermes</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/hermes.jpg" alt="Hermes">
+            <p class="dios-description">Mensajero de los dioses.<br>
+            Dios del comercio, los viajeros y la velocidad, conocido por su astucia..</p>
+        </div>
+    </div>
+    <div class="dios ares">
+        <h3>Ares</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/ares.jpg" alt="Ares">
+            <p class="dios-description">Dios de la guerra violenta y el caos.<br>
+            Representaba el lado más brutal y sangriento del combate.</p>
+        </div>
+    </div>
+    <div class="dios apolo">
+        <h3>Apolo</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/apolo.jpg" alt="Apolo">
+            <p class="dios-description">Dios del sol, la música, la profecía y las artes.<br>
+            Símbolo de belleza, armonía y conocimiento.</p>
+        </div>
+    </div>
+    <div class="dios afrodita">
+        <h3>Afrodita</h3>
+        <div class="dios-content">
+            <img class="dios-img" src="img/afrodita.jpg" alt="Afrodita">
+            <p class="dios-description">Diosa del amor, la belleza y el deseo.<br>
+            Nacida del mar, inspiraba pasión tanto en dioses como en humanos.</p>
+        </div>
+    </div>
+    <div class="dios two">
+        <h3>Hestia o Dionisio</h3>
+
+        <div class="dios-images">
+            <img class="dios-img" src="img/hestia.jpg" alt="Hestia">
+            <img class="dios-img" src="img/dionisio.jpg" alt="Dionisio">
+        </div>
+
+        <p class="dios-description">
+            Hestia: diosa del hogar y el fuego sagrado, símbolo de paz y unión.<br>
+            Dionisio: dios del vino, la fiesta y el teatro, asociado al placer y la locura.
+        </p>
+    </div>
+
+
+
+</section>
+
+</body>
+</html>
