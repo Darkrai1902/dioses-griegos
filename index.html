@@ -7,7 +7,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <title>Los Dioses Griegos</title>
     <style>
-                body {
+        body {
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        body,
+            #dioses,
+            .dios,
+            #olimpo,
+            .title-tree,
+            .initial-bar,
+            .title,
+            .olimpo-text,
+            .title-two {
+                 transition: background-color 0.7s ease, color 0.7s linear;
+        }
+       body {
             margin: 0;
             font-family: Arial, sans-serif;
             padding-top: 70px;
@@ -206,10 +220,50 @@
         margin-bottom: 20px;
     }
 
-        
+        .buttons button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
 
+.buttons button:hover {
+    text-decoration: underline;
+}
 
+.dark {
+    background-color: rgb(18, 18, 18);
+    color: white;
+}
 
+.dark #dioses {
+    background-color: rgb(30, 30, 30);
+}
+
+.dark .dios {
+    background-color: rgb(42, 42, 42);
+}
+
+.dark #olimpo {
+    background-color: rgb(92, 70, 0);
+}
+
+.dark .title-tree {
+    background-color: rgb(30, 30, 30);
+}
+.dark .title{
+    background-color: rgb(0, 7, 55);
+}
+.dark .initial-bar{
+    background-color: rgb(0, 7, 55);
+}
+.dark .olimpo-text{
+    background-color: rgb(0, 7, 55);
+}
+.dark .title-two{
+    background-color: rgb(0, 7, 55, 0.799);
+}
     </style>
 </head>
 <body>
@@ -220,6 +274,7 @@
     <nav class="buttons">
         <a href="#dioses">Dioses</a>
         <a href="#olimpo">Sobre el Olimpo</a>
+        <button id="darkModeBtn">🌙</button>
     </nav>
 </header>
 <section class="portada-container">
@@ -353,6 +408,21 @@
 
 
 </section>
+<script>
+    const button = document.getElementById("darkModeBtn");
 
+    button.addEventListener("click", function() {
+         document.body.classList.toggle("dark");
+
+         if(document.body.classList.contains("dark")){
+            button.textContent = "☀️";
+         } else {
+            button.textContent = "🌙";
+         }
+});
+
+    
+
+</script>
 </body>
 </html>
